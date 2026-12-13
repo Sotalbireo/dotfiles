@@ -15,13 +15,11 @@ vars:
 
 tasks:
   envcheck:
-    requires:
-      env: [HOST, USER]
     preconditions:
       - sh: '[ -n "$HOST" ]'
-        msg: "HOST is empty"
+        msg: "HOST is missing/empty"
       - sh: '[ -n "$USER" ]'
-        msg: "USER is empty"
+        msg: "USER is missing/empty"
 
   refresh:
     aliases: [apply]
@@ -43,10 +41,12 @@ tasks:
   fmt:
     dir: "{{.TASKFILE_DIR}}"
     cmd: nixfmt **/*.nix
+    deps: [envcheck]
 
   fmt-check:
     dir: "{{.TASKFILE_DIR}}"
     cmd: nixfmt --check **/*.nix
+    deps: [envcheck]
 
   test: nix eval --impure .#evalTests --show-trace --print-build-logs --verbose
 
