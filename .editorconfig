@@ -1,0 +1,17 @@
+root = true
+
+[*]
+insert_final_newline = true
+line_ending = lf
+trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false
+
+[.gitconfig]
+indent_size = 4
+indent_style = space
+
+[Taskfile.yml]
+indent_size = 2
+indent_style = space

@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: '3'
+set: [errexit, nounset]
+shopt: [globstar]
+silent: true
+dotenv: ['.env']
+
+env:
+  NIX_CONFIG: "experimental-features = nix-command flakes"
+
+vars:
+  REPO: "{{.TASKFILE_DIR}}"
+  CONF_KIND:
+    sh: '[ "$(uname -s)" = Darwin ] && echo darwinConfigurations || echo nixosConfigurations'
+
+tasks:
+  envcheck:
+    requires:
+      env: [HOST, USER]
+    preconditions:
+      - sh: '[ -n "$HOST" ]'
+        msg: "HOST is empty"
+      - sh: '[ -n "$USER" ]'
+        msg: "USER is empty"
+
+  refresh:
+    aliases: [apply]
+    desc: apply configures
+    cmds:
+      - cmd: sudo -E darwin-rebuild switch --impure --flake .
+        platforms: [darwin]
+
+  default:
+    desc: Show available tasks
+    cmd: task --list
+
+  uninstall:
+    prompt: Are you sure?
+    cmds:
+      - nix collect-garbage -d
+      - /nix/nix-installer uninstall
+
+  fmt:
+    dir: "{{.TASKFILE_DIR}}"
+    cmd: nixfmt **/*.nix
+
+  fmt-check:
+    dir: "{{.TASKFILE_DIR}}"
+    cmd: nixfmt --check **/*.nix
+
+  test: nix eval --impure .#evalTests --show-trace --print-build-logs --verbose
+
+  eval-darwin:
+    cmds:
+      - nix eval --impure --raw ".#darwinConfigurations.{{.HOST}}.system" > /dev/null
+      - echo "{{`eval ok:`}} darwinConfigurations.{{.HOST}}.system"
+    deps: [envcheck]
+
+  build-darwin:
+    cmds:
+      - echo "noop"
+    deps: [envcheck]
+
+  check:
+    cmds:
+      - task: fmt-check
+      - task: test
+      - task: eval-darwin
+    deps: [envcheck]
+
+  gc:
+    cmds:
+      - sudo /nix/var/nix/profiles/default/bin/nix-collect-garbage -d
+      - /nix/var/nix/profiles/default/bin/nix-collect-garbage -d
+    silent: true
+
+  update:
+    desc: update all package inputs
+    cmd: nix flake update
+
+  doctor:
+    cmds:
+      - echo "Checking repository environments..."
+      - echo "{{`repo:`}} {{.REPO}}"
+      - echo "{{`zsh :`}} $(command -v zsh || true)"
+      - echo "{{`git :`}} $(command -v git || true)"
+      - echo "Checking Nix installation..."
+      - echo "{{`nix          :`}} $(command -v nix || true)"
+      - echo "{{`home-manager :`}} $(command -v home-manager || true)"
+      - echo "Checking Nix configuration..."
+      - nix eval --impure --raw ".#{{.CONF_KIND}}.{{.HOST}}.config.system.build.toplevel.drvPath"
+      - echo "{{.CONF_KIND}} target ok => {{.HOST}}"
+      # - cd "{{repo}}" && {{nix_bin}} eval --raw ".#nixosConfigurations.{{default_nixos_host}}.config.system.build.toplevel.drvPath" >/dev/null && echo "nixos target ok: {{default_nixos_host}}"
+    deps: [envcheck]

@@ -1,0 +1,11 @@
+Host *
+    TCPKeepAlive yes
+    ServerAliveInterval 120
+
+Host github.com
+    HostName ssh.github.com
+    Port 443
+    User git
+
+Host gitlab.com
+    PreferredAuthentications publickey

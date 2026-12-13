@@ -1,0 +1,41 @@
+[commit]
+    gpgsign = true
+[core]
+    autocrlf = false
+    pager = delta
+    # sshCommand =
+
+[delta]
+    plus-color = "#012800"
+    minus-color = "#320001"
+    line-numbers = true
+    side-by-side = true
+    navigate = true
+    hyperlinks = true
+    hyperlinks-file-link-format = "vscode://file/{path}:{line}"
+
+[ghq]
+    # root =
+
+[gpg]
+    format = ssh
+[gpg.ssh]
+    # program =
+
+[init]
+    defaultBranch = master
+
+[interactive]
+    diffFilter = delta --color-only
+
+[merge]
+    conflictstyle = zdiff3
+
+[pull]
+    autostash = true
+
+[rebase]
+    autoStash = true
+
+[tag]
+    gpgSign = true
