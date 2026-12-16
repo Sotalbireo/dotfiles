@@ -5,17 +5,21 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-darwin.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
-    homebrew-cask = {
+    brew-cask = {
       flake = false;
       url = "github:homebrew/homebrew-cask";
     };
-    homebrew-core = {
+    brew-core = {
       flake = false;
       url = "github:homebrew/homebrew-core";
     };
-    lizardbyte-homebrew = {
+    brew-lizardbyte = {
       flake = false;
       url = "github:LizardByte/homebrew-homebrew";
+    };
+    brew-superradcompany = {
+      flake = false;
+      url = "github:superradcompany/homebrew-tap";
     };
 
     home-manager = {
@@ -43,8 +47,8 @@
       ...
     }@inputs:
     let
-      userName = builtins.getEnv "USER";
-      hostName = builtins.getEnv "HOST";
+      userName = builtins.getEnv "X_USER";
+      hostName = builtins.getEnv "X_HOST";
       inherit (nixpkgs) lib;
       libx = import ./libx { inherit lib; };
       args = {

@@ -34,5 +34,5 @@
     users.${userName}.imports = [ ./home.nix ];
   };
 
-  imports = libx.scanPaths ./darwin/.;
+  imports = (libx.scanPaths ./darwin/.) ++ [ ./base.nix ];
 }

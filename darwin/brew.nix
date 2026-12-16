@@ -27,8 +27,6 @@
     "dbeaver-community"
     # Voice and text chat software
     "discord"
-    # Voice and text chat software
-    "discord@development"
     # Software custom-built for content creation
     "elgato-wave-link"
     # Collaborative team software
@@ -74,9 +72,10 @@
     user = userName;
 
     taps = {
-      "homebrew/homebrew-cask" = inputs.homebrew-cask;
-      "homebrew/homebrew-core" = inputs.homebrew-core;
-      "lizardbyte/homebrew" = inputs.lizardbyte-homebrew;
+      "homebrew/homebrew-cask" = inputs.brew-cask;
+      "homebrew/homebrew-core" = inputs.brew-core;
+      # "lizardbyte/homebrew" = inputs.brew-lizardbyte;
+      "superradcompany/homebrew-tap" = inputs.brew-superradcompany;
     };
 
     # Declarative Homebrew tap trust entries.
@@ -87,7 +86,8 @@
       taps = [
         "homebrew/homebrew-cask"
         "homebrew/homebrew-core"
-        "lizardbyte/homebrew"
+        # "lizardbyte/homebrew"
+        "superradcompany/homebrew-tap"
       ];
     };
   };

@@ -6,20 +6,24 @@ silent: true
 dotenv: ['.env']
 
 env:
-  NIX_CONFIG: "experimental-features = nix-command flakes"
+  NIX_USER_CONF_FILES: "{{.TASKFILE_DIR}}/nix.conf"
 
 vars:
   REPO: "{{.TASKFILE_DIR}}"
   CONF_KIND:
     sh: '[ "$(uname -s)" = Darwin ] && echo darwinConfigurations || echo nixosConfigurations'
+  HOST: "{{.X_HOST}}"
+  USER: "{{.X_USER}}"
 
 tasks:
   envcheck:
+    requires:
+      vars: [HOST, USER]
     preconditions:
-      - sh: '[ -n "$HOST" ]'
-        msg: "HOST is missing/empty"
-      - sh: '[ -n "$USER" ]'
-        msg: "USER is missing/empty"
+      - sh: '[ -n "$X_HOST" ]'
+        msg: "X_HOST is missing/empty"
+      - sh: '[ -n "$X_USER" ]'
+        msg: "X_USER is missing/empty"
 
   refresh:
     aliases: [apply]

@@ -1,10 +1,10 @@
-{ ... }:
+{ pkgs, ... }:
 {
   programs.zsh = {
     enable = true;
     enableCompletion = true;
     completionInit = "autoload -Uz compinit promptinit && compinit && promptinit";
-    envExtra = "SSH_AUTH_SOCK=~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock";
+    envExtra = pkgs.lib.escapeShellArg "SSH_AUTH_SOCK=~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock";
     history = {
       findNoDups = true;
       extended = true;
